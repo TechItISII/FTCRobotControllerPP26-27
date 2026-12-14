@@ -147,23 +147,23 @@ public class TeleOP extends OpMode {
     private void updateTelemetry() {
         Pose pose = follower.pose();
 
-        telemetry.addLine("=== PEDROPATHING POSE ===");
+        telemetry.addLine("--- PEDROPATHING POSE ---");
         telemetry.addData("X (in)", "%.2f", pose.x());
         telemetry.addData("Y (in)", "%.2f", pose.y());
         telemetry.addData("Heading (deg)", "%.1f°", Math.toDegrees(pose.heading()));
         telemetry.addData("Follower Mode", follower.mode());
 
-        telemetry.addLine("\n=== DRIVE & SYSTEM ===");
+        telemetry.addLine("\n--- DRIVE & SYSTEM ---");
         telemetry.addData("Drive Mode", fieldCentric ? "FIELD CENTRIC" : "ROBOT CENTRIC");
         telemetry.addData("Speed Mode", slowMode ? "SLOW (35%)" : "NORMAL (100%)");
         telemetry.addData("Battery", "%.2f V", batteryVoltageSensor.getVoltage());
 
-        telemetry.addLine("\n=== MECHANISMS ===");
+        telemetry.addLine("\n--- MECHANISMS ---");
         telemetry.addData("Shooter", shooterPower > 0 ? String.format("ON (%.0f%%)", shooterPower * 100) : "OFF");
         telemetry.addData("Shooter Vel (ticks/s)", "%.0f", shooterDrive.getVelocity());
         telemetry.addData("Ramp", rampPower != 0 ? String.format("ACTIVE (%.0f%%)", rampPower * 100) : "IDLE");
 
-        telemetry.addLine("\n=== CONTROLS ===");
+        telemetry.addLine("\n--- CONTROLS ---");
         telemetry.addLine("Sticks=Drive | A=Slow | B=Field/Robot | Start=Zero Heading");
         telemetry.addLine("Y=Shooter 85% | X=Shooter 100% | RT/LT=Ramp In/Out");
 
